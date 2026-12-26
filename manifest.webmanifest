@@ -1,0 +1,12 @@
+{
+  "name": "Daybook — your life, in view",
+  "short_name": "Daybook",
+  "description": "A calm, private home for your spending, routines, calendar, and reminders.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f4",
+  "theme_color": "#f6f7f4",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

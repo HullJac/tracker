@@ -1,0 +1,8 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+*.local
+*.log
+node_modules/
+daybook-backup-*.json
