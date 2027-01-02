@@ -1,0 +1,10 @@
+.git
+.gitignore
+.DS_Store
+__pycache__/
+*.py[cod]
+data/
+dev/
+test/
+README.md
+supabase-schema.sql

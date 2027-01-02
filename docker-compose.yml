@@ -1,0 +1,20 @@
+services:
+  daybook:
+    build: .
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETGID
+      - SETUID
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:8080:8000"
+    environment:
+      DAYBOOK_DB_PATH: /data/daybook.sqlite3
+      PORT: "8000"
+    volumes:
+      - ./data:/data
+

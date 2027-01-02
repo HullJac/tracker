@@ -3,56 +3,46 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#f6f7f4">
+    <meta name="theme-color" content="#160f20">
     <meta name="description" content="A calm, private home for the things you want to keep track of.">
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./styles.css">
-    <title>Daybook — your life, in view</title>
+    <title>Life Planner</title>
   </head>
   <body>
     <div class="app-shell">
-      <aside class="sidebar">
-        <a class="brand" href="#" aria-label="Daybook home">
-          <span class="brand-mark">d</span>
-          <span>daybook<span class="brand-period">.</span></span>
-        </a>
-        <p class="side-label">YOUR SPACE</p>
-        <nav class="primary-nav" aria-label="Main navigation">
-          <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span>Overview</button>
-          <button class="nav-item" data-view="expenses"><span class="nav-icon">$</span>Expenses</button>
-          <button class="nav-item" data-view="habits"><span class="nav-icon">◷</span>Routines</button>
-          <button class="nav-item" data-view="calendar"><span class="nav-icon">▦</span>Calendar</button>
-          <button class="nav-item" data-view="reminders"><span class="nav-icon">☷</span>Reminders</button>
-        </nav>
-        <div class="sidebar-bottom">
-          <div class="sync-card">
-            <span class="sync-dot"></span>
-            <div><strong>Private by default</strong><small id="sync-status">Saved on this device</small></div>
-          </div>
-          <button class="nav-item settings-link" data-view="settings"><span class="nav-icon">⚙</span>Settings & sync</button>
-          <p class="side-foot">A little more in view.<br>A little more in balance.</p>
-        </div>
-      </aside>
-
       <main class="main-content">
         <header class="topbar">
-          <div class="mobile-brand"><span class="brand-mark">d</span> daybook<span class="brand-period">.</span></div>
-          <div class="top-date" id="today-label"></div>
-          <button class="icon-button" data-view="settings" title="Settings and sync" aria-label="Settings and sync">⚙</button>
-          <button class="icon-button" id="notifications-button" title="Enable browser notifications" aria-label="Enable browser notifications">♧</button>
+          <button class="brand" data-view="home" aria-label="Life Planner home">
+            <span>Life Planner</span>
+          </button>
+          <nav class="primary-nav" aria-label="Main navigation">
+            <button class="nav-item active" data-view="home">Today</button>
+            <button class="nav-item" data-view="habits">Consistency</button>
+            <button class="nav-item" data-view="calendar">Calendar</button>
+            <button class="nav-item" data-view="reminders">To-dos</button>
+            <button class="nav-item" data-view="goals">Goals</button>
+            <button class="nav-item" data-view="balance">Balance</button>
+            <button class="nav-item" data-view="expenses">Money</button>
+          </nav>
+          <div class="top-actions">
+            <button class="icon-button" id="notifications-button" title="Enable browser notifications" aria-label="Enable browser notifications">♧</button>
+            <button class="icon-button" data-view="settings" title="Settings and sync" aria-label="Settings and sync">⚙</button>
+          </div>
         </header>
         <div id="view-root" class="view-root"></div>
+        <footer class="app-footer"><span id="sync-status">Saved on this device</span><span> · Your private life planner</span></footer>
       </main>
     </div>
-    <nav class="mobile-nav" aria-label="Main navigation">
-      <button class="mobile-nav-item active" data-view="home"><span>⌂</span>Today</button>
-      <button class="mobile-nav-item" data-view="expenses"><span>$</span>Spend</button>
-      <button class="mobile-nav-item" data-view="habits"><span>◷</span>Routines</button>
-      <button class="mobile-nav-item" data-view="calendar"><span>▦</span>Calendar</button>
-      <button class="mobile-nav-item" data-view="reminders"><span>☷</span>To-dos</button>
-    </nav>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./modules/components.js" defer></script>
+    <script src="./modules/dates.js" defer></script>
+    <script src="./modules/store.js" defer></script>
+    <script src="./modules/balance.js" defer></script>
+    <script src="./modules/goals.js" defer></script>
+    <script src="./modules/calendar.js" defer></script>
+    <script src="./modules/server-store.js" defer></script>
     <script src="./app.js" defer></script>
   </body>
 </html>

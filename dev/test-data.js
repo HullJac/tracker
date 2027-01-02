@@ -3,7 +3,7 @@
   const SETTINGS_KEY = "daybook.settings.v1";
   const SESSION_KEY = "daybook.session.v1";
   const DEMO_PREFIX = "demo-";
-  const collectionNames = ["expenses", "incomes", "recurringExpenses", "routines", "routineLogs", "events", "reminders"];
+  const collectionNames = ["expenses", "incomes", "recurringExpenses", "routines", "routineLogs", "events", "reminders", "goals"];
 
   function dateOffset(days) {
     const date = new Date();
@@ -76,6 +76,15 @@
       reminders: [
         { id: "demo-reminder-parcel", title: "Pick up a parcel", dueDate: dateOffset(1), dueTime: "", notes: "Bring the pickup code", completed: false, updatedAt },
         { id: "demo-reminder-water", title: "Water the plants", dueDate: dateOffset(0), dueTime: "", notes: "", completed: false, updatedAt }
+      ],
+      goals: [
+        { id: "demo-goal-run", area: "health", title: "Run a half marathon", dueDate: dateOffset(290), unit: "%", target: 100, current: 10, nudge: "Two more easy runs will help you build momentum.", updatedAt, activities: [
+          { id: "demo-goal-run-easy", title: "Easy run you can talk through", minutes: 35, cadence: "weekly", logs: [] },
+          { id: "demo-goal-run-stretch", title: "Stretch before bed", minutes: 10, cadence: "daily", logs: [] }
+        ] },
+        { id: "demo-goal-books", area: "growth", title: "Read 24 books", dueDate: dateOffset(365), unit: "books", target: 24, current: 2, updatedAt, activities: [
+          { id: "demo-goal-books-read", title: "Read 18 pages", minutes: 27, cadence: "daily", logs: [] }
+        ] }
       ]
     };
   }
